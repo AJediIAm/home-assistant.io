@@ -19,6 +19,24 @@ You see what you draw from the grid and what you send back to it, how much your 
 
 <img src='/images/docs/energy/energy-overview.png' alt='Diagram of the resources that flow through a home: electricity, gas, heat, and water arriving from the grid, solar production, battery storage, and the devices that consume them.' style='border: 0;box-shadow: none;'>
 
+## Resources
+
+Home Assistant currently manages four resources, each with its own tab on the Energy dashboard:
+
+- [Electricity](/docs/energy/electricity-grid/) covers the electrical grid, solar production, battery storage and consumption by individual devices.
+- [Gas](/docs/energy/gas/) covers gas utilities and consumption by individual devices.
+- [Heat](/docs/energy/heat/) covers district heating and consumption by individual devices.
+- [Water](/docs/energy/water/) covers water utilities (cold and/or hot) and consumption by individual devices.
+
+Cost tracking works the same way for all resources. 
+The **Summary** tab brings them together for the period you select, so you can compare a cold week against a mild one across every resource at once.
+
+The **Now** tab answers a different question.
+The rest of the dashboard works with totals: how much you used in an hour, a day, or a month, and what it cost.
+Those totals come from long-term statistics, which are recorded per hour.
+The **Now** tab works with rates instead, such as the power flowing through your meter at this moment, or the water flowing through it per minute.
+It describes the present instead of a period, so it sits on its own tab, with its own cards and its own sensors.
+
 ## Energy management
 
 Energy management applies to every resource on the dashboard: electricity, gas, heat, and water.
@@ -59,24 +77,6 @@ Whatever your devices do not account for is shown as untracked.
 If you have a meter that measures your whole home, add it as [home consumption](/docs/energy/home-consumption/).
 
 For hardware and setup steps, see [Individual devices](/docs/energy/individual-devices/).
-
-## Energy and resource management
-
-Home Assistant currently manages four resources, each with its own tab on the Energy dashboard:
-
-- [Electricity](/docs/energy/electricity-grid/) covers the electrical grid, solar production, battery storage and consumption by individual devices.
-- [Gas](/docs/energy/gas/) covers gas utilities and consumption by individual devices.
-- [Heat](/docs/energy/heat/) covers district heating and consumption by individual devices.
-- [Water](/docs/energy/water/) covers water utilities (cold and/or hot) and consumption by individual devices.
-
-Cost tracking works the same way for all resources. 
-The **Summary** tab brings them together for the period you select, so you can compare a cold week against a mild one across every resource at once.
-
-The **Now** tab answers a different question.
-The rest of the dashboard works with totals: how much you used in an hour, a day, or a month, and what it cost.
-Those totals come from long-term statistics, which are recorded per hour.
-The **Now** tab works with rates instead, such as the power flowing through your meter at this moment, or the water flowing through it per minute.
-It describes the present instead of a period, so it sits on its own tab, with its own cards and its own sensors.
 
 ## Customizing the Energy dashboard
 
