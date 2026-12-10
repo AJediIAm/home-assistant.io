@@ -7,8 +7,13 @@ A grid utility delivers a resource to your home through a meter, and bills you f
 Your connection to the electricity grid, your gas meter, your district heating meter, and your water meter are all grid utilities.
 On the Energy dashboard, a grid utility is where a resource enters your home, and where Home Assistant tracks what it costs.
 
-This page explains what all grid utilities have in common: sources, tariffs, and costs.
-For the meter of a specific resource, see [Electricity](/docs/energy/electricity/), [Gas](/docs/energy/gas/), [Heat](/docs/energy/heat/), or [Water](/docs/energy/water/).
+Not every resource comes from a grid.
+An off-grid home produces and stores all of its own electricity, and many homes make their own heat with a boiler or a heat pump.
+For a resource that you don't buy through a meter, there is no grid utility to add: start with what you produce or consume instead.
+
+This page explains what all grid utilities have in common: sources, sensors, costs, and hardware.
+For a specific resource, see [Electricity](/docs/energy/electricity/), [Gas](/docs/energy/gas/), [Heat](/docs/energy/heat/), or [Water](/docs/energy/water/).
+To find an integration for your meter or your provider, see [Meters & monitoring](/integrations/category/energy/meters_monitoring/). For integrations that provide energy prices, see [Energy prices](/integrations/category/energy/energy_prices/).
 
 ## Utility sources
 
@@ -34,6 +39,22 @@ If your meter reports a single total, you can split it per tariff yourself. See 
 
 A price that changes every hour, like a dynamic tariff, doesn't need separate sources.
 Use one source with an entity that reports the current price, as described in [Tracking costs](#tracking-costs).
+
+## Sensor requirements
+
+A grid utility source needs a sensor, or a statistic provided by an integration, that measures the total amount of the resource that passes through the meter.
+The sensor needs the following attributes:
+
+- `device_class`: `energy` for electricity and heat, `gas` or `energy` for gas, and `water` for water.
+- `state_class`: `total` or `total_increasing`.
+- A unit that matches the device class. The page of each resource lists the units it supports.
+
+A sensor with `state_class: total_increasing` handles meter resets. When the value drops because the meter resets or is replaced, Home Assistant starts a new cycle and keeps what was counted before.
+
+To show real-time usage, you can add a rate sensor with `state_class: measurement`: `device_class: power` for electricity and heat, or `device_class: volume_flow_rate` for gas and water.
+If you only have a rate sensor, see [Using a power sensor or a flow rate sensor](/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor).
+
+If you set up a sensor yourself, for example with the [MQTT](/integrations/mqtt/) or [Template](/integrations/template/) integration, make sure you set the `device_class`, `state_class`, and `unit_of_measurement`.
 
 ## Tracking costs
 
@@ -95,4 +116,68 @@ Billing summaries and usage forecasts on the integration page serve a different 
 Data from a provider can arrive a few days late.
 If the Energy dashboard has no data for today, select an earlier date for which your provider has released data.
 
-To find an integration for your provider, see [Energy integrations](/integrations/#energy).
+To find an integration for your provider, see [Meters & monitoring](/integrations/category/energy/meters_monitoring/).
+
+## Hardware
+
+Home Assistant needs to know how much of a resource flows through your meter.
+This section covers the common ways to read an electricity meter. Several of them, like a P1 port, AI-on-the-edge-device, and RTL-SDR, also read gas or water meters.
+For meters that only measure gas, heat, or water, see [Gas](/docs/energy/gas/), [Heat](/docs/energy/heat/), or [Water](/docs/energy/water/).
+To browse integrations for meters, see [Meters & monitoring](/integrations/category/energy/meters_monitoring/).
+
+### Connect to your meter
+
+The best way to get this data is directly from your electricity meter that sits between your house and the grid. In certain countries these meters contain standardized ways of reading out the information locally.
+
+#### Connect using a P1 port
+
+The P1 port is a standardized port in the Netherlands, Belgium and Luxembourg. A P1 reader can connect to this port and receive real-time information.
+
+We have worked with creator [Marcel Zuidwijk](https://www.zuidwijk.com) to develop [SlimmeLezer+](https://www.zuidwijk.com/product/slimmelezer-plus/). It's an affordable P1 reader powered by [ESPHome](https://esphome.io) that will seamlessly integrate this information in Home Assistant. It is being sold on [his website](https://www.zuidwijk.com/product/slimmelezer-plus/) and the firmware is open source [on GitHub](https://github.com/zuidwijk/dsmr).
+
+![Photo of SlimmeLezer attached to a smart electricity meter](/images/docs/energy/slimmelezer.jpg)
+
+#### Connect via Zigbee Energy Profile
+
+The Zigbee Energy Profile is a wireless energy standard to provide real-time information about electricity usage. This standard is available in some meters in the US, UK, Canada, and Australia. This is not "normal" Zigbee as implemented by Home Assistant but requires special certified hardware and often requires that the Zigbee connection be provisioned by your utility. As such, your utility, assuming they support this at all, will have a list of currently supported hardware.
+
+The [Rainforest Automation Eagle](/integrations/rainforest_eagle) is one such device that implements this which supports a local API and is compatible with Home Assistant.
+
+#### Reading the meter via a pulse counter
+
+Many meters, including older ones, have an LED that will flash whenever energy passes through it. For example, each flash is a 1/1000th kWh. By monitoring the time between flashes it’s possible to determine the energy consumption.
+
+We have developed [Home Assistant Glow](https://github.com/klaasnicolaas/home-assistant-glow), an open source solution powered by ESPHome's [pulse meter sensor](https://esphome.io/components/sensor/pulse_meter/). You put it on top of the activity LED of your electricity meter and it will bring your consumption into Home Assistant.
+
+![Photo of Home Assistant Glow attached to an electricity meter](/images/docs/energy/home-assistant-glow.jpg)
+
+#### Reading the meter via IEC62056-21
+
+The IEC62056-21 is a common protocol not only for electric meters. It uses an infrared port to read data.
+[Aquaticus](https://github.com/aquaticus) has created an [ESPHome component](https://community.home-assistant.io/t/555236) for reading this data. [PiggyMeter](https://aquaticus.info/meter.html) is a complete project that allows easy installation.
+![Photo of PiggyMeter attached to an electricity meter](https://aquaticus.info/_images/meter_and_probe.png)
+
+#### Using (Smart Message Language) interface
+
+In countries like Germany, SML (Smart Message Language) is used typically. ESPHome's [SML (Smart Message Language)](https://esphome.io/components/sml/) is one way to integrate it. If you prefer to integrate it via MQTT, [sml2mqtt](https://github.com/spacemanspiff2007/sml2mqtt) is another open source option.
+
+#### Read the meter using an AI-on-the-edge-device
+
+[AI-on-the-edge-device](https://github.com/jomjol/AI-on-the-edge-device) is a project running on an ESP32-CAM and can be fully integrated into Home Assistant using the Home Assistant discovery functionality of MQTT. It digitalizes your gas/water/electricity meter display and provides its data in various ways.
+
+![Photo of the AI-on-the-edge-device Workflow](/images/docs/energy/ai-on-the-edge-device.jpg)
+
+#### Reading the meter wirelessly via RTL-SDR
+
+{% include energy/rtl_sdr.md %}
+
+### Using a CT clamp sensor
+
+{% include energy/ct_clamp.md %}
+
+### Data provided by your energy provider
+
+Some energy providers offer integrations that provide real-time or historical usage data to Home Assistant.
+See [Usage data from your provider](#usage-data-from-your-provider).
+
+_Disclaimer: Some links on this page are affiliate links helping support the Home Assistant project._

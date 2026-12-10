@@ -23,13 +23,14 @@ You see what you draw from the grid and what you send back to it, how much your 
 
 Home Assistant currently manages four resources, each with its own tab on the Energy dashboard:
 
-- [Electricity](/docs/energy/electricity/) covers the electrical grid, solar production, battery storage and consumption by individual devices.
-- [Gas](/docs/energy/gas/) covers gas utilities and consumption by individual devices.
-- [Heat](/docs/energy/heat/) covers district heating and consumption by individual devices.
-- [Water](/docs/energy/water/) covers water utilities (cold and/or hot) and consumption by individual devices.
+- [Electricity](/docs/energy/electricity/) covers the electrical grid, solar production, battery storage, and downstream devices. See an example in the [demo](https://demo.home-assistant.io/#/energy/electricity).
+- [Gas](/docs/energy/gas/) covers gas utilities and downstream devices. See an example in the [demo](https://demo.home-assistant.io/#/energy/gas).
+- [Heat](/docs/energy/heat/) covers district heating and downstream devices.
+- [Water](/docs/energy/water/) covers water utilities (cold and/or hot) and downstream devices. See an example in the [demo](https://demo.home-assistant.io/#/energy/water).
 
 Cost tracking works the same way for all resources. 
 The **Summary** tab brings them together for the period you select, so you can compare a cold week against a mild one across every resource at once.
+See the [Summary tab](https://demo.home-assistant.io/#/energy/overview) and the [Now tab](https://demo.home-assistant.io/#/energy/now) in the demo.
 
 The **Now** tab answers a different question.
 The rest of the dashboard works with totals: how much you used in an hour, a day, or a month, and what it cost.
@@ -47,36 +48,39 @@ The sections below use electricity to explain the concepts.
 ### Grid utilities
 
 The grid connection is where a resource enters your home, and it is where the dashboard tracks cost.
-A resource can track multiple sources such import and export, peak and off-peak or heating and hot water. 
+A resource can have multiple sources, such as import and export, peak and off-peak, or heating and hot water.
 Add the unit price and fixed costs, and Home Assistant shows where your money is spent (or earned).
 
-For sources, tariffs, and cost tracking, see [Grid utilities](/docs/energy/grid-utilities/).
+For sources, sensors, tariffs, cost tracking, and hardware, see [Grid utilities](/docs/energy/grid-utilities/).
+To find an integration for your meter or your energy prices, see [Meters & monitoring](/integrations/category/energy/meters_monitoring/) and [Energy prices](/integrations/category/energy/energy_prices/).
 
 ### Solar production
 
 Solar panels produce energy you do not have to buy.
-The dashboard shows what your panels produce and optionally a [Solar Forecast](/integrations/forecast_solar/).
-Basic metrics are provide showing much of your production you use yourself, and how self-sufficient your home is.
+The dashboard shows what your panels produce and, optionally, a forecast from an integration such as [Forecast.Solar](/integrations/forecast_solar/).
+Basic metrics show how much of your production you use yourself, and how self-sufficient your home is.
 
 For hardware and setup steps, see [Solar panels](/docs/energy/solar-panels/).
+To find an integration for your inverter, see [Solar & batteries](/integrations/category/energy/solar_batteries/).
 
 ### Home battery storage
 
 A home battery stores electricity for later, so the energy your solar panels produce can supply your home in the evening.
-Home Assistant shows where the stored energy comes from (solar or grid) and goes to (house or grid). 
+Home Assistant shows where the stored energy comes from (solar or grid) and goes to (house or grid).
 
 For hardware and setup steps, see [Home batteries](/docs/energy/battery/).
+To find an integration for your battery, see [Solar & batteries](/integrations/category/energy/solar_batteries/).
 
-### Consumers
+### Downstream devices
 
-Your grid connection and solar panels tell you how much came in.
-Individual devices tell you where it went.
+Your grid connection, solar panels, and battery tell you how much came in.
+Downstream devices tell you where it went.
+If you have a meter that measures your whole home, add it as your home consumption.
 Add a smart plug, a circuit monitor, or an appliance that reports its own consumption, and it gets its own place in the breakdown.
 Whatever your devices do not account for is shown as untracked.
 
-If you have a meter that measures your whole home, add it as [home consumption](/docs/energy/home-consumption/).
-
-For hardware and setup steps, see [Individual devices](/docs/energy/individual-devices/).
+For hardware and setup steps, see [Downstream devices](/docs/energy/individual-devices/).
+To find integrations for energy monitors and EV chargers, see [Meters & monitoring](/integrations/category/energy/meters_monitoring/) and [EV charging](/integrations/category/energy/ev_charging/).
 
 ## Customizing the Energy dashboard
 

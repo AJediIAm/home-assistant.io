@@ -7,6 +7,24 @@ A home battery allows homes to store energy when you are either producing more s
 
 Home Assistant allows you to track how much energy flows from/to your battery.
 
+To find an integration for your battery, see [Solar & batteries](/integrations/category/energy/solar_batteries/).
+
+## Sensor requirements
+
+To add a battery, you need sensors that measure the total energy that goes into the battery and the total energy that comes out.
+If your battery measures each direction separately, you need a sensor per direction instead. See [Choose what your battery measures](#choose-what-your-battery-measures).
+The energy sensors need the following attributes:
+
+- `device_class: energy`
+- `state_class: total` or `state_class: total_increasing`
+- An energy unit, such as Wh or kWh
+
+Optionally, you can also add:
+
+- Power sensors, with `device_class: power` and `state_class: measurement`, for the live power views.
+- A sensor that reports the state of charge as a percentage.
+- A sensor that reports the usable capacity. See [Battery capacity](#battery-capacity).
+
 ## Hardware
 
 Home Assistant will need to know the amount of energy flowing from/to your batteries. This data can be tracked in various ways.
