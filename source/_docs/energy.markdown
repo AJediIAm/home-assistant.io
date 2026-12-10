@@ -23,7 +23,7 @@ You see what you draw from the grid and what you send back to it, how much your 
 
 Home Assistant currently manages four resources, each with its own tab on the Energy dashboard:
 
-- [Electricity](/docs/energy/electricity-grid/) covers the electrical grid, solar production, battery storage and consumption by individual devices.
+- [Electricity](/docs/energy/electricity/) covers the electrical grid, solar production, battery storage and consumption by individual devices.
 - [Gas](/docs/energy/gas/) covers gas utilities and consumption by individual devices.
 - [Heat](/docs/energy/heat/) covers district heating and consumption by individual devices.
 - [Water](/docs/energy/water/) covers water utilities (cold and/or hot) and consumption by individual devices.
@@ -50,7 +50,7 @@ The grid connection is where a resource enters your home, and it is where the da
 A resource can track multiple sources such import and export, peak and off-peak or heating and hot water. 
 Add the unit price and fixed costs, and Home Assistant shows where your money is spent (or earned).
 
-For hardware and setup steps, see [Electricity grid](/docs/energy/electricity-grid/).
+For sources, tariffs, and cost tracking, see [Grid utilities](/docs/energy/grid-utilities/).
 
 ### Solar production
 
