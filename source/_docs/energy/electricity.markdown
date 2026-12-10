@@ -1,10 +1,11 @@
 ---
 title: "Integrating your electricity usage"
-description: "Learn how to add your electricity grid connection, solar panels, home battery, and devices to Home Assistant home energy management."
+description: "Learn how to add electricity grid, solar panels, home battery, and devices to Home Assistant home energy management."
 ---
 
+Managing electricity is the core of energy management.
+Almost every home uses electricity from the grid or off-grid.
 Electricity can come from the grid, from your own solar panels, or from a home battery.
-Most homes are connected to the electricity grid, and many also produce some of their own.
 An off-grid home produces and stores all of its own electricity.
 The **Electricity** tab of the Energy dashboard brings all of this together.
 To see an example, open the [Electricity tab of the Home Assistant demo](https://demo.home-assistant.io/#/energy/electricity).
