@@ -18,7 +18,7 @@ The sensor needs the following attributes:
 
 - `device_class: energy`
 - `state_class: total` or `state_class: total_increasing`
-- An energy unit, such as Wh or kWh
+- An energy unit, such as `Wh` or `kWh`
 
 To show real-time production, you can also add a power sensor with `device_class: power` and `state_class: measurement`.
 If you only have a power sensor, Home Assistant can create the energy sensor for you. See [Using a power sensor or a flow rate sensor](/docs/energy/faq/#using-a-power-sensor-or-a-flow-rate-sensor).

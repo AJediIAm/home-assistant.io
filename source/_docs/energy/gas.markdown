@@ -1,6 +1,6 @@
 ---
 title: "Integrating your gas usage"
-description: "Learn how to add information about your gas usage to Home Assistant home energy management."
+description: "Add your gas usage to Home Assistant home energy management."
 ---
 
 Some homes are connected to gas. Gas is being used to heat water, cook and heat up the home.

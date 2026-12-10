@@ -82,7 +82,7 @@ Whatever your devices do not account for is shown as untracked.
 For hardware and setup steps, see [Downstream devices](/docs/energy/individual-devices/).
 To find integrations for energy monitors and EV chargers, see [Meters & monitoring](/integrations/category/energy/meters_monitoring/) and [EV charging](/integrations/category/energy/ev_charging/).
 
-## Customizing the Energy dashboard
+## Setting up the Energy dashboard
 
 If you have a sensor that returns instantaneous power readings (W or kW), then to add a sensor that returns energy usage or generation (kWh), refer to the [Riemann sum integral integration](/integrations/integration/#energy).
 

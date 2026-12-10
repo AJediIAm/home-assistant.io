@@ -17,7 +17,7 @@ The energy sensors need the following attributes:
 
 - `device_class: energy`
 - `state_class: total` or `state_class: total_increasing`
-- An energy unit, such as Wh or kWh
+- An energy unit, such as `Wh` or `kWh`
 
 Optionally, you can also add:
 
@@ -88,10 +88,10 @@ From these power sensors, Home Assistant creates a battery power sensor. It show
 
 When you add a battery to the Energy dashboard, you can set its usable capacity. If you have more than one battery, Home Assistant uses the capacity to calculate the combined state of charge, so a larger battery counts more than a smaller one.
 
-- Select **Enter manually** to enter the usable capacity in kWh.
+- Select **Enter manually** to enter the usable capacity in `kWh`.
 - Select **Use a sensor** to choose a **Battery capacity sensor**. This is useful when the capacity can change, for example, when an integration combines several batteries and one of them goes offline.
 
-The sensor must report the total usable capacity in Wh, kWh, or MWh, not the remaining energy or the lifetime charged energy. Home Assistant uses the sensor's current reading. If the sensor is unavailable, reports zero, or uses another unit, Home Assistant does not use the capacity.
+The sensor must report the total usable capacity in `Wh`, `kWh`, or `MWh`, not the remaining energy or the lifetime charged energy. Home Assistant uses the sensor's current reading. If the sensor is unavailable, reports zero, or uses another unit, Home Assistant does not use the capacity.
 
 ### Warnings about missing sources
 

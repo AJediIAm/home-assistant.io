@@ -1,6 +1,6 @@
 ---
 title: "Integrating your water usage"
-description: "Learn how to add information about your water usage to Home Assistant home energy management."
+description: "Add your water usage to Home Assistant home energy management."
 ---
 
 Home Assistant allows you to track your water usage in the home energy management too.

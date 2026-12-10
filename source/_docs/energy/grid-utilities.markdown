@@ -68,7 +68,7 @@ The options are the same for every resource:
 - **Use a static price**: Enter a fixed price per unit. Use this when you pay the same price all the time.
 
 The unit of the price must match what your meter measures.
-Use a price per energy unit, such as EUR/kWh, for a meter that measures energy, and a price per volume unit, such as EUR/m³, for a meter that measures volume.
+Use a price per energy unit, such as `EUR/kWh`, for a meter that measures energy, and a price per volume unit, such as `EUR/m³`, for a meter that measures volume.
 If the unit doesn't match, Home Assistant shows a warning.
 
 ### Export compensation

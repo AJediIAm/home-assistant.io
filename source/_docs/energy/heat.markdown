@@ -1,6 +1,6 @@
 ---
 title: "Integrating your heat usage"
-description: "Learn how to add information about your heat usage to Home Assistant home energy management."
+description: "Add your heat usage to Home Assistant home energy management."
 ---
 
 Some homes are connected to a district heating network instead of having their own boiler.
